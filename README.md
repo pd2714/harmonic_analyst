@@ -190,23 +190,3 @@ The intended local checks are:
 uv run harmonic-reasoner --help
 uv run pytest -q
 ```
-- non-chord tones are handled heuristically
-- candidate generation favors common-practice triads and seventh chords
-
-## Future Roadmap
-
-- Cadence detection
-- Non-chord-tone classification
-- Optional ML reranker for ambiguous slices
-- Richer LLM interpretation and sidecar viewer integrations
-- Bach chorale benchmark harness
-
-## Development
-
-Run tests:
-
-```bash
-uv run pytest
-```
-
-The codebase is written to stay readable rather than maximally abstract. Most modules are small and directly testable.
