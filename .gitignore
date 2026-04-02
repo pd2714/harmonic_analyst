@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+*.pem
+*.key
+config.local.toml
+*.secrets.toml
+dist/
+build/
+*.egg-info/
+outputs/*
+!outputs/.gitkeep

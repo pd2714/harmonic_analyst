@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "harmonic-reasoner"
+version = "0.1.0"
+description = "Interpretable harmonic analysis for MusicXML scores."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = [
+  "music21>=9.1",
+  "openai>=2.30.0",
+  "pandas>=2.2",
+  "pydantic>=2.7",
+  "rich>=13.7",
+  "typer>=0.12"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2"
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.2"
+]
+
+[project.scripts]
+harmonic-reasoner = "harmonic_reasoner.cli:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.uv]
+default-groups = ["dev"]

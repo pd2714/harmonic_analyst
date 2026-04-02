@@ -1,0 +1,23 @@
+grid = "beat"
+include_explanations = true
+emit_markdown = true
+max_candidates_per_slice = 8
+
+[scoring]
+note_coverage_score = 8.0
+bass_match_bonus = 2.5
+chord_tone_attack_bonus = 1.5
+sustained_chord_tone_bonus = 1.0
+unmatched_note_penalty = 1.8
+weak_beat_extra_note_discount = 0.55
+short_duration_nonchord_discount = 0.5
+root_position_bonus = 0.8
+inversion_bonus = 0.4
+seventh_completeness_bonus = 0.8
+
+[decoder]
+same_chord_bonus = 1.0
+common_motion_bonus = 1.5
+large_root_jump_penalty = 1.25
+weak_change_penalty = 0.35
+
