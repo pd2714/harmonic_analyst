@@ -1,4 +1,5 @@
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 from harmonic_reasoner import analyze_musicxml
@@ -10,6 +11,17 @@ from harmonic_reasoner.musescore_export import (
     format_chord_symbol,
     format_roman_annotation,
 )
+
+
+def _load_musicxml_root(path: Path) -> ET.Element:
+    if path.suffix == ".mxl":
+        with zipfile.ZipFile(path) as archive:
+            container = ET.fromstring(archive.read("META-INF/container.xml"))
+            rootfile = container.find(".//rootfile")
+            assert rootfile is not None
+            raw = archive.read(rootfile.attrib["full-path"])
+        return ET.fromstring(raw)
+    return ET.parse(path).getroot()
 
 
 def test_format_chord_symbol_handles_supported_qualities():
@@ -80,6 +92,30 @@ def test_export_musescore_annotations_preserves_existing_midi_instrument(tmp_pat
     output_text = destination.read_text(encoding="utf-8")
     assert "<midi-instrument id=\"P1-I1\">" in output_text
     assert "<midi-program>53</midi-program>" in output_text
+
+
+def test_export_musescore_annotations_preserves_bach_part_instruments_and_sound(tmp_path: Path):
+    source_path = Path("data/downloaded_scores/bwv66.6.mxl")
+    result = analyze_musicxml(source_path, "F# minor", AnalysisConfig())
+
+    destination = export_musescore_annotations(
+        input_path=source_path,
+        output_dir=tmp_path,
+        annotation_config=MuseScoreAnnotationConfig(show_confidence=False),
+        analysis_result=result,
+    )
+
+    source_root = _load_musicxml_root(source_path)
+    output_root = _load_musicxml_root(destination)
+
+    source_part_list = ET.tostring(source_root.find("part-list"), encoding="unicode")
+    output_part_list = ET.tostring(output_root.find("part-list"), encoding="unicode")
+
+    source_sound = [ET.tostring(node, encoding="unicode") for node in source_root.findall(".//sound")]
+    output_sound = [ET.tostring(node, encoding="unicode") for node in output_root.findall(".//sound")]
+
+    assert source_part_list == output_part_list
+    assert source_sound == output_sound
 
 
 def test_format_roman_annotation_hides_runner_up_from_other_key():

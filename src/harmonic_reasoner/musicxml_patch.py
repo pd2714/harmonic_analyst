@@ -1,3 +1,4 @@
+import copy
 import re
 import xml.etree.ElementTree as ET
 import zipfile
@@ -31,6 +32,7 @@ def patch_musicxml_annotations(
     config: MuseScoreAnnotationConfig,
 ) -> Path:
     source = load_source_musicxml(input_path)
+    original_part_list = copy.deepcopy(source.root.find("part-list"))
     part_contexts = _build_part_contexts(source.root)
 
     analyses_by_slice = {analysis.slice_id: analysis for analysis in analysis_result.per_slice_results}
@@ -95,6 +97,7 @@ def patch_musicxml_annotations(
 
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
+    _restore_part_list(source.root, original_part_list)
     _write_musicxml(destination, source.root, source.doctype)
     return destination
 
@@ -142,6 +145,19 @@ def _build_part_contexts(root: ET.Element) -> list[dict[int, MeasureContext]]:
             measures[measure_index] = MeasureContext(element=measure, divisions=divisions)
         contexts.append(measures)
     return contexts
+
+
+def _restore_part_list(root: ET.Element, original_part_list: ET.Element | None) -> None:
+    if original_part_list is None:
+        return
+
+    current_part_list = root.find("part-list")
+    if current_part_list is not None:
+        part_list_index = list(root).index(current_part_list)
+        root.remove(current_part_list)
+    else:
+        part_list_index = 0
+    root.insert(part_list_index, copy.deepcopy(original_part_list))
 
 
 def _insert_annotation_node(

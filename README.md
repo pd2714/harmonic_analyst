@@ -141,6 +141,14 @@ uv run python examples/local_key_demo.py
 
 - `{stem}.annotated.musicxml`
 
+## MuseScore Preview
+
+Here is a real excerpt exported by the project and opened in MuseScore, showing what the annotations look like in context on a single system:
+
+<img src="docs/assets/effect_demo.png" alt="MuseScore screenshot of an annotated Bach chorale line with chord symbols, Roman numerals, local-key labels, and a story summary." width="960" />
+
+This preview comes from the annotated `bwv1.6` export. It illustrates the combined effect of the symbolic analysis layer and the score annotation layer: harmonic labels stay attached to the original vocal parts, while Roman numerals, local-key cues, and short narrative text are added as readable overlays rather than replacing the source notation.
+
 ## OpenAI-Powered Interpretation
 
 The interpretation layer is optional. The symbolic analyzer works without an API key; only `interpret` and `build-story --mode openai` need one.
