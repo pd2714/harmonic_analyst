@@ -2,7 +2,9 @@
 
 `harmonic-reasoner` is an interpretable harmonic-analysis toolkit for symbolic scores. It reads MusicXML, slices the score in time, scores chord candidates with named heuristics, decodes a harmonic path, and exports analysis artifacts that are easy to inspect or extend.
 
-The project currently targets tonal, Bach-chorale-like repertoire. It is strongest on clean symbolic input and intentionally keeps the core pipeline readable rather than opaque.
+The project is designed for tonal symbolic music and is especially comfortable on clean common-practice textures, but it is not limited to Bach-chorale-like writing. It is strongest when the score is structurally legible enough for harmonic study and intentionally keeps the core pipeline readable rather than opaque.
+
+One of the main use cases is study: getting a quick harmonic read of a score with chord labels and Roman numerals, then pairing that with short wording about function, tension, arrival, prolongation, and local key so the analysis is easier to follow musically.
 
 ## Current Capabilities
 
@@ -38,6 +40,14 @@ harmonic-reasoner/
 ```
 
 `outputs/` is treated as local scratch space. It is ignored by git and can be safely regenerated.
+
+## MuseScore Preview
+
+Here is a real excerpt exported by the project and opened in MuseScore, showing what the annotations look like in context on a single system:
+
+<img src="docs/assets/effect_demo.png" alt="MuseScore screenshot of an annotated tonal score line with chord symbols, Roman numerals, local-key labels, and a story summary." width="960" />
+
+This preview comes from the annotated `bwv1.6` export. It shows the study-oriented effect of the tool: the original notation stays intact, while chord labels, Roman numerals, local-key cues, and short functional wording are added as readable overlays.
 
 ## Setup
 
@@ -140,14 +150,6 @@ uv run python examples/local_key_demo.py
 `export-musescore` writes:
 
 - `{stem}.annotated.musicxml`
-
-## MuseScore Preview
-
-Here is a real excerpt exported by the project and opened in MuseScore, showing what the annotations look like in context on a single system:
-
-<img src="docs/assets/effect_demo.png" alt="MuseScore screenshot of an annotated Bach chorale line with chord symbols, Roman numerals, local-key labels, and a story summary." width="960" />
-
-This preview comes from the annotated `bwv1.6` export. It illustrates the combined effect of the symbolic analysis layer and the score annotation layer: harmonic labels stay attached to the original vocal parts, while Roman numerals, local-key cues, and short narrative text are added as readable overlays rather than replacing the source notation.
 
 ## OpenAI-Powered Interpretation
 
